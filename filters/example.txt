@@ -1,0 +1,17 @@
+! Example network and cosmetic rules for synthetic hosts
+/^https://exchange\.example/ads/system/header-bidding\.js(?:[?]|$)/$script,third-party,match-case
+/^https://content\.delivery\.example/banner-loader\.js(?:[?]|$)/$script,third-party,match-case
+! An app invitation has separate controls for staying on the site.
+! While the publisher locks scrolling, retain its genuine Stay on site and Close buttons.
+shop.example##body:not(.modal-open) div.AppPrompt.app-sheet
+shop.example##div.AppPrompt.app-sheet div.AppPromptImage
+shop.example##div.AppPrompt.app-sheet div.AppPromptHeader
+shop.example##div.AppPrompt.app-sheet a.dismiss-link
+! A publisher identifies a placement by two classes.
+mail.example##div.ad-slot.sidebar-placement
+! Match the download link inside the app invitation.
+grocery.example##div.InstallSheet a.download[href^="https://apps.example?ref="]
+! Explicit publisher markup can identify placements in an otherwise ordinary first-party feed.
+##:is(article,aside,div,section)[itemscope][itemtype~="https://schema.org/WPAdBlock"]
+##:is(article,aside,div,section)[itemscope][itemtype~="http://schema.org/WPAdBlock"]
+##article:ad-disclosure

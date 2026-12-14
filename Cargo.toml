@@ -1,0 +1,25 @@
+[package]
+name = "anti-ad-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+license = "MPL-2.0"
+description = "Local network and cosmetic rule evaluation for browser embedders"
+
+[dependencies]
+adblock = { version = "=0.13.6", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+regex = "1.13"
+url = "2.5"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[[bench]]
+name = "network"
+harness = false
+
+[workspace]
+resolver = "3"
+members = ["tools/rules"]
+default-members = ["."]
